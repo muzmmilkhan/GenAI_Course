@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from langchain_core.load import dumps
 from langchain_core.prompts import PromptTemplate
 
 # template
@@ -18,4 +21,7 @@ input_variables=['paper_input', 'style_input','length_input'],
 validate_template=True
 )
 
-template.save('template.json')
+# save next to this script, no matter which folder you run it from
+output_path = Path(__file__).parent / 'template.json'
+output_path.write_text(dumps(template, pretty=True), encoding='utf-8')
+print(f"Saved template to {output_path}")
