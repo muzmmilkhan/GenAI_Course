@@ -8,11 +8,12 @@ from dotenv import load_dotenv
 from pydantic import BaseModel
 from typing import List
 from collections import defaultdict
+from pathlib import Path
 
 load_dotenv(override=True)
 
 # Setup
-persistent_directory = "../Day_07_RAG_Fundamentals/db/chroma_db"  # vector DB built by Day 07 -> 1_ingestion_pipeline.py
+persistent_directory = Path(__file__).parent.parent / "Day_07_RAG_Fundamentals/db/chroma_db"  # vector DB built by Day 07 -> 1_ingestion_pipeline.py
 # embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
 embedding_model = OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
 

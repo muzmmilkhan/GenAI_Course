@@ -8,11 +8,12 @@ from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
 from pydantic import BaseModel
 from typing import List
+from pathlib import Path
 
 load_dotenv()
 
 # Setup
-persistent_directory = "../Day_07_RAG_Fundamentals/db/chroma_db"  # vector DB built by Day 07 -> 1_ingestion_pipeline.py
+persistent_directory = Path(__file__).parent.parent / "Day_07_RAG_Fundamentals/db/chroma_db"  # vector DB built by Day 07 -> 1_ingestion_pipeline.py
 
 
 load_dotenv(override=True)
