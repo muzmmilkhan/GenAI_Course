@@ -2,17 +2,18 @@ from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
-
+from pathlib import Path
+import os
 # Load environment variables
 load_dotenv()
 
 # Connect to your document database
-persistent_directory = "db/chroma_db"
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+persistent_directory = Path(__file__).parent / "db/chroma_db"
+embeddings = OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
 db = Chroma(persist_directory=persistent_directory, embedding_function=embeddings)
 
 # Set up AI model
-model = ChatOpenAI(model="gpt-4o")
+model = ChatOpenAI(model="euri-auto", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
 
 # Store our conversation as messages
 chat_history = []
@@ -79,7 +80,7 @@ def start_chat():
     while True:
         question = input("\nYour question: ")
         
-        if question.lower() == 'quit':
+        if question.lower() in ['quit', 'exit']:
             print("Goodbye!")
             break
             

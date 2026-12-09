@@ -3,9 +3,10 @@ from langchain_community.document_loaders import TextLoader, DirectoryLoader
 from langchain_text_splitters import CharacterTextSplitter
 # from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+# from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
-
+from pathlib import Path
 load_dotenv()
 
 def load_documents(docs_path="docs"):
@@ -68,7 +69,8 @@ def create_vector_store(chunks, persist_directory="db/chroma_db"):
     """Create and persist ChromaDB vector store"""
     print("Creating embeddings and storing in ChromaDB...")
         
-    embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+    # embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+    embedding_model = OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
     
     # Create ChromaDB vector store
     print("--- Creating vector store ---")
@@ -88,14 +90,17 @@ def main():
     print("=== RAG Document Ingestion Pipeline ===\n")
     
     # Define paths
-    docs_path = "docs"  # run this script from inside the Day_07 folder
-    persistent_directory = "db/chroma_db"
+
+    docs_path = Path(__file__).parent / "docs"  # run this script from inside the Day_07 folder
+    persistent_directory = Path(__file__).parent / "db/chroma_db"
     
     # Check if vector store already exists
     if os.path.exists(persistent_directory):
         print("✅ Vector store already exists. No need to re-process documents.")
         
-        embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+        # embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+        embedding_model = OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
+
         vectorstore = Chroma(
             persist_directory=persistent_directory,
             embedding_function=embedding_model, 

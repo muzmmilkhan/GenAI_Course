@@ -8,7 +8,7 @@
   ```bash
   cd Day_03_LLMs_ChatModels_and_Embeddings
   ```
-- Keys: `EURI_API_KEY` and `EURI_URL` (lessons 1-4). Lessons 5-8 run locally and need no key.
+- Keys: `EURI_API_KEY` and `EURI_URL` (lessons 1-4). Lessons 5-7 run locally and need no key.
   ```bash
   # in the course-root .env
   EURI_API_KEY=your-euri-key
@@ -55,7 +55,6 @@ uv add langchain langchain-openai langchain-google-genai langchain-huggingface s
 | 5 | Run a model locally (downloads ~2 GB of TinyLlama weights into a `hub/` folder where you run it; git-ignored) | `uv run python 5_chatmodel_hf_local.py` |
 | 6 | Local embeddings | `uv run python 6_embedding_hf_local.py` |
 | 7 | Document similarity with embeddings | `uv run python 7_document_similarity.py` |
-| 8 | Extra embedding test | `uv run python 8_test_embedding.py` |
 
 > `.ipynb` files are Jupyter notebooks. Open them in VS Code (choose the `.venv` kernel from the course root) or `uv add jupyterlab` once and run `uv run jupyter lab`.
 

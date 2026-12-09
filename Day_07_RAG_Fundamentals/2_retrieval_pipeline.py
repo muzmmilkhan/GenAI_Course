@@ -1,13 +1,18 @@
 from langchain_chroma import Chroma
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+# from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
+from pathlib import Path
+import os
 
 load_dotenv()
 
-persistent_directory = "db/chroma_db"
+persistent_directory = Path(__file__).parent / "db/chroma_db"
 
 # Load embeddings and vector store
-embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+# embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+embedding_model = OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
+
 
 db = Chroma(
     persist_directory=persistent_directory,
