@@ -17,10 +17,16 @@ prompt2 = PromptTemplate(
     input_variables=['text']
 )
 
+# model = ChatOpenAI(
+#     model= "openai/gpt-oss-120b",
+#     base_url= "https://api.groq.com/openai/v1",
+#     api_key= os.getenv("GROQ_API_KEY"),
+# )
+
 model = ChatOpenAI(
-    model= "openai/gpt-oss-120b",
-    base_url= "https://api.groq.com/openai/v1",
-    api_key= os.getenv("GROQ_API_KEY"),
+    model="gpt-4o-mini",
+    api_key=os.getenv("EURI_API_KEY"),
+    base_url=os.getenv("EURI_URL"),
 )
 
 parser = StrOutputParser()

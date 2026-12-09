@@ -7,15 +7,22 @@ from langchain_core.output_parsers import StrOutputParser
 load_dotenv()
 
 
-def get_groq_llm():
-    return ChatOpenAI(
-        model= "openai/gpt-oss-120b",
-        base_url= "https://api.groq.com/openai/v1",
-        api_key= os.getenv("GROQ_API_KEY"),
-        max_tokens= 1000
-    )   
+# def get_groq_llm():
+#     return ChatOpenAI(
+#         model= "openai/gpt-oss-120b",
+#         base_url= "https://api.groq.com/openai/v1",
+#         api_key= os.getenv("GROQ_API_KEY"),
+#         max_tokens= 1000
+#     )   
 
-model = get_groq_llm()
+# model = get_groq_llm()
+
+model = ChatOpenAI(
+    model="gpt-4o-mini",
+    api_key=os.getenv("EURI_API_KEY"),
+    base_url=os.getenv("EURI_URL"),
+    max_completion_tokens=1000
+)
 
 # 1st prompt -> detailed report
 template1 = PromptTemplate(

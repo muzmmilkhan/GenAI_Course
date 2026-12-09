@@ -1,15 +1,25 @@
-from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+# from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
+import os
+from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-llm = HuggingFaceEndpoint(
-    repo_id="google/gemma-3-4b-it",
-    task="text-generation"
-)
+# llm = HuggingFaceEndpoint(
+#     repo_id="google/gemma-3-4b-it",
+#     task="text-generation"
+# )
 
-model = ChatHuggingFace(llm=llm)
+
+# model = ChatHuggingFace(llm=llm)
+
+model = ChatOpenAI(
+    model="google/gemma-3-4b-it",
+    api_key=os.environ["EURI_API_KEY"],
+    base_url="https://api.euron.one/api/v1/euri",
+    temperature=0.7,
+)
 
 # 1st prompt -> detailed report
 template1 = PromptTemplate(

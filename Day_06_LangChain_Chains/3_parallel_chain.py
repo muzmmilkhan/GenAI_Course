@@ -10,16 +10,26 @@ from langchain_core.runnables import RunnableParallel
 
 load_dotenv()
 
-model1= ChatOpenAI(
-    model= "openai/gpt-oss-120b",
-    base_url= "https://api.groq.com/openai/v1",
-    api_key= os.getenv("GROQ_API_KEY"),
+# model1= ChatOpenAI(
+#     model= "openai/gpt-oss-120b",
+#     base_url= "https://api.groq.com/openai/v1",
+#     api_key= os.getenv("GROQ_API_KEY"),
+# )
+model1 = ChatOpenAI(
+    model="gpt-4o-mini",
+    api_key=os.getenv("EURI_API_KEY"),
+    base_url=os.getenv("EURI_URL"),
 )
 
+# model2 = ChatOpenAI(
+#     model= "llama-3.3-70b-versatile",
+#     base_url= "https://api.groq.com/openai/v1",
+#     api_key= os.getenv("GROQ_API_KEY"),
+# )
 model2 = ChatOpenAI(
-    model= "llama-3.3-70b-versatile",
-    base_url= "https://api.groq.com/openai/v1",
-    api_key= os.getenv("GROQ_API_KEY"),
+    model="euri-auto",
+    api_key=os.getenv("EURI_API_KEY"),
+    base_url=os.getenv("EURI_URL"),
 )
 
 prompt1 = PromptTemplate(

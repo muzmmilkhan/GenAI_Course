@@ -7,12 +7,19 @@ from pydantic import BaseModel, Field
 
 load_dotenv()
 
+# model = ChatOpenAI(
+#     model= "openai/gpt-oss-120b",
+#     base_url= "https://api.groq.com/openai/v1",
+#     api_key= os.getenv("GROQ_API_KEY"),
+#     max_tokens= 1000
+# )
+
 model = ChatOpenAI(
-    model= "openai/gpt-oss-120b",
-    base_url= "https://api.groq.com/openai/v1",
-    api_key= os.getenv("GROQ_API_KEY"),
-    max_tokens= 1000
-)
+    model="chat-latest",
+    api_key=os.getenv("EURI_API_KEY"),
+    base_url=os.getenv("EURI_URL"),
+    max_completion_tokens=1000
+) 
 
 # schema
 json_schema = {
@@ -72,7 +79,7 @@ Stunning 200MP camera with incredible zoom capabilities
 Long battery life with fast charging
 S-Pen support is unique and useful
                                  
-Review by Sachin Mishra
+Review by Muzmmil Pathan
 """)
 
 print(result)

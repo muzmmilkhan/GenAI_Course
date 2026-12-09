@@ -6,7 +6,7 @@ class Person(TypedDict):
     name: str
     age: int
 
-new_person: Person = {'name':'sachin', 'age':"32"}
+new_person: Person = {'name':'Muzammil', 'age': 33}
 
 print(new_person)
 print(type(new_person))

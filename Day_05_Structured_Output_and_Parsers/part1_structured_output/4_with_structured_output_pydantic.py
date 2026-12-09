@@ -9,15 +9,22 @@ import os
 
 load_dotenv()
 
-def get_groq_llm():
-    return ChatOpenAI(
-        model= "openai/gpt-oss-120b",
-        base_url= "https://api.groq.com/openai/v1",
-        api_key= os.getenv("GROQ_API_KEY"),
-        max_tokens= 1000
-    )
+# def get_groq_llm():
+#     return ChatOpenAI(
+#         model= "openai/gpt-oss-120b",
+#         base_url= "https://api.groq.com/openai/v1",
+#         api_key= os.getenv("GROQ_API_KEY"),
+#         max_tokens= 1000
+#     )
 
-model = get_groq_llm()
+# model = get_groq_llm()
+
+model = ChatOpenAI(
+    model="chat-latest",
+    api_key=os.getenv("EURI_API_KEY"),
+    base_url=os.getenv("EURI_URL"),
+    temperature=0.7
+) 
 
 # schema
 class Review(BaseModel):
@@ -42,7 +49,7 @@ Stunning 200MP camera with incredible zoom capabilities
 Long battery life with fast charging
 S-Pen support is unique and useful
                                  
-Review by Sachin Mishra
+Review by Muzammil Pathan
 """)
 
 print(result)
