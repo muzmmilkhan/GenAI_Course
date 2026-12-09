@@ -17,6 +17,7 @@ if "GOOGLE_API_KEY" in os.environ and "GEMINI_API_KEY" not in os.environ:
     os.environ["GEMINI_API_KEY"] = os.environ["GOOGLE_API_KEY"]
 
 from langchain_core.tools import tool, BaseTool
+from langchain_openai import ChatOpenAI
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain.agents.middleware import HumanInTheLoopMiddleware
 from langgraph.checkpoint.memory import MemorySaver
@@ -201,13 +202,21 @@ def web_search(query: str) -> str:
 # Subagent Specifications (Context Offloading with MCP)
 # ---------------------------------------------------------
 
+def get_euri_llm(model: str = "euri-auto") -> ChatOpenAI:
+    """EURI chat model via its OpenAI-compatible endpoint."""
+    return ChatOpenAI(model=model, api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"), temperature=0)
+
+
 def create_audit_agent(
-    model_name: str = "google_genai:gemini-2.5-flash",
+    # model_name: str = "google_genai:gemini-2.5-flash",
+    model_name: str = "euri-auto",
     checkpointer: Optional[Any] = None,
     interrupt_on_write: bool = True,
     mcp_tools: Optional[List[BaseTool]] = None
 ):
     """Factory function to build a compiled DeepAgent graph powered by FastMCP database tools."""
+    # Plain model names (e.g. "euri-auto") go to EURI; "provider:model" strings are passed through to deepagents.
+    model = model_name if ":" in model_name else get_euri_llm(model_name)
     backend = FilesystemBackend(root_dir=str(ROOT_DIR), virtual_mode=True)
     
     if checkpointer is None:
@@ -245,7 +254,7 @@ def create_audit_agent(
             "Always summarize your findings in a concise 3-4 bullet point executive report highlighting solvency health."
         ),
         "tools": quant_tools,
-        "model": model_name
+        "model": model
     }
 
     # Subagent 2: Accrual & Earnings Manipulation Forensic Auditor
@@ -262,7 +271,7 @@ def create_audit_agent(
             "4. Returning a clear 3-4 bullet forensic evaluation summarizing: Cash Flow conversion quality, Sloan Accrual classification, and whether earnings manipulation risk is Low or High."
         ),
         "tools": accrual_tools,
-        "model": model_name
+        "model": model
     }
 
     # Configure Human-in-the-loop (HITL) Middleware
@@ -280,7 +289,7 @@ def create_audit_agent(
         custom_middleware.append(hitl_middleware)
 
     agent = create_deep_agent(
-        model=model_name,
+        model=model,
         tools=orchestrator_tools,
         subagents=[quant_subagent, accrual_subagent],
         skills=["Deep_Agents/deepaudit/skills/"],

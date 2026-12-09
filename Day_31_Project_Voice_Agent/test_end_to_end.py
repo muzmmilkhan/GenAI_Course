@@ -4,7 +4,7 @@
 ===============================================================================
 This automated script verifies all components of the Voice Agent end-to-end:
 
-  Step 1: Test SenseNova LLM reasoning, tools calling & multi-turn memory.
+  Step 1: Test EURI LLM reasoning, tools calling & multi-turn memory.
   Step 2: Test Cartesia Sonic-3 Text-to-Speech audio synthesis.
   Step 3: Test the complete streaming Sandwich Pipeline (STT ➔ Agent ➔ TTS).
 ===============================================================================
@@ -30,7 +30,7 @@ from langchain_core.messages import HumanMessage
 async def test_llm_and_tools():
     """Test LLM reasoning, menu lookups, ordering tools, and conversation memory."""
     print("\n" + "="*50)
-    print("STEP 1: Testing SenseNova LLM & LangChain create_agent")
+    print("STEP 1: Testing EURI LLM & LangChain create_agent")
     print("="*50)
     
     agent = build_voice_agent()

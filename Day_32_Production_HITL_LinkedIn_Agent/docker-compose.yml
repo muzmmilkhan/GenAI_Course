@@ -13,6 +13,9 @@ services:
         required: false
     # Direct environment variable mappings (from shell or CI/CD secrets)
     environment:
+      - EURI_API_KEY=${EURI_API_KEY:-}
+      - EURI_URL=${EURI_URL:-https://api.euron.one/api/v1/euri}
+      - EURI_MODEL=${EURI_MODEL:-euri-auto}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
       - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
       - LINKEDIN_ACCESS_TOKEN=${LINKEDIN_ACCESS_TOKEN:-}

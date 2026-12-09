@@ -3,7 +3,8 @@ from dotenv import load_dotenv
 import os
 import sqlite3
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+# from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, END, add_messages
@@ -19,7 +20,8 @@ load_dotenv(override=True)
 # -----------------------------
 # LLM
 # -----------------------------
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)  
+# llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)  
+llm = ChatOpenAI(model="euri-auto", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"), temperature=0)  
 
 
 # -----------------------------

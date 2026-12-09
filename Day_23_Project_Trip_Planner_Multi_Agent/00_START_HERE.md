@@ -8,7 +8,7 @@
   ```bash
   cd Day_23_Project_Trip_Planner_Multi_Agent
   ```
-- Keys: `GOOGLE_API_KEY`.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`).
 
 ## 📦 Step 1 - Install today's packages
 ✅ **Nothing new to install today** — everything you need was installed on earlier days.

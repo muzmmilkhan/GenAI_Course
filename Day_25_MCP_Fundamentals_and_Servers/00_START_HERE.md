@@ -8,7 +8,7 @@
   ```bash
   cd Day_25_MCP_Fundamentals_and_Servers
   ```
-- Keys: one of `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GROQ_API_KEY`. Health monitor needs Docker (Postgres + Redis).
+- Keys: `EURI_API_KEY` + `EURI_URL` (default provider, `euri-auto`), or one of `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GROQ_API_KEY`. Health monitor needs Docker (Postgres + Redis).
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

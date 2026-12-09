@@ -1,3 +1,4 @@
+import os
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
@@ -6,7 +7,8 @@ load_dotenv()
 
 # Setup
 persistent_directory = "../Day_07_RAG_Fundamentals/db/chroma_db"  # vector DB built by Day 07 -> 1_ingestion_pipeline.py
-embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
+# embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
+embedding_model = OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
 
 db = Chroma(
     persist_directory=persistent_directory,

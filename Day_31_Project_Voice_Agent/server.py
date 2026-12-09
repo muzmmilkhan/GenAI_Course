@@ -100,7 +100,7 @@ async def health_check():
     """Diagnostic health check for configured API keys."""
     return {
         "status": "healthy",
-        "llm_configured": bool(os.getenv("SENSENOVA_API_KEY")),
+        "llm_configured": bool(os.getenv("EURI_API_KEY")),
         "stt_configured": bool(os.getenv("ASSEMBLYAI_API_KEY")),
         "tts_configured": bool(os.getenv("CARTESIA_API_KEY")),
         "langsmith_configured": bool(os.getenv("LANGSMITH_API_KEY")),

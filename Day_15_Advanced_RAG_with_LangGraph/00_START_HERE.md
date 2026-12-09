@@ -8,7 +8,7 @@
   ```bash
   cd Day_15_Advanced_RAG_with_LangGraph
   ```
-- Keys: `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `SERPAPI_API_KEY`. The PDF download script lives in `RAG_embedding/data_gathering.py`.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`, embeddings `euri-embedding`), `SERPAPI_API_KEY`. The PDF download script lives in `RAG_embedding/data_gathering.py`.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

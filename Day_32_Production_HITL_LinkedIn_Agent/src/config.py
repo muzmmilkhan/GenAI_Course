@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     )
 
     # LLM Settings
+    EURI_API_KEY: Optional[str] = None
+    EURI_URL: str = "https://api.euron.one/api/v1/euri"
+    EURI_MODEL: str = "euri-auto"
     GOOGLE_API_KEY: Optional[str] = None
     GEMINI_MODEL: str = "gemini-2.5-flash"
     GROQ_API_KEY: Optional[str] = None

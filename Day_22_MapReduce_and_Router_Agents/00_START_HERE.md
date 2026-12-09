@@ -8,7 +8,7 @@
   ```bash
   cd Day_22_MapReduce_and_Router_Agents
   ```
-- Keys: `GOOGLE_API_KEY`, `OPENAI_API_KEY`. `reports/` holds benchmark reports produced by these notebooks.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`). `reports/` holds benchmark reports produced by these notebooks.
 
 ## 📦 Step 1 - Install today's packages
 ✅ **Nothing new to install today** — everything you need was installed on earlier days.

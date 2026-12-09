@@ -8,7 +8,7 @@
   ```bash
   cd Day_34_RAG_Evaluation_DeepEval
   ```
-- Keys: `GOOGLE_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY` (judge). Needs Qdrant from Day 33 (`QDRANT_URL`).
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`, embeddings `euri-embedding`) (generator, embeddings and judge). Needs Qdrant from Day 33 (`QDRANT_URL`).
 
 ## 📦 Step 1 - Install today's packages
 ### 🧪 Today you create a **separate environment**

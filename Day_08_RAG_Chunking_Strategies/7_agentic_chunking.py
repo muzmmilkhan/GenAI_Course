@@ -1,3 +1,4 @@
+import os
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 
@@ -5,7 +6,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Initialize the LLM
-llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0)
+# llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0)
+llm = ChatOpenAI(model="euri-auto", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"), temperature=0)
 
 # Tesla text to chunk
 tesla_text = """Tesla's Q3 Results

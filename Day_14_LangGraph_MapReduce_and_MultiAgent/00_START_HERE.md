@@ -8,7 +8,7 @@
   ```bash
   cd Day_14_LangGraph_MapReduce_and_MultiAgent
   ```
-- Keys: `OPENAI_API_KEY`, `GOOGLE_API_KEY`. `chart.html` and `xray_graph.png` are sample outputs of notebook 02.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`). `chart.html` and `xray_graph.png` are sample outputs of notebook 02.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

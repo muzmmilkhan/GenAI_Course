@@ -9,7 +9,8 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain.agents import create_agent
-from langchain_google_genai import ChatGoogleGenerativeAI
+# from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from dotenv import load_dotenv
@@ -64,7 +65,8 @@ class ConnectRequest(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str
-    model: str = "gemini-3.1-flash-lite"
+    # model: str = "gemini-3.1-flash-lite"
+    model: str = "euri-auto"
     thread_id: str = "default_thread"
 
 @app.post("/api/mcp/connect")
@@ -120,7 +122,8 @@ async def chat_endpoint(req: ChatRequest):
         raise HTTPException(status_code=500, detail=f"Failed to fetch tools from servers: {str(e)}")
 
     # Instantiate LLM and LangChain agent
-    llm = ChatGoogleGenerativeAI(model=req.model, temperature=0)
+    # llm = ChatGoogleGenerativeAI(model=req.model, temperature=0)
+    llm = ChatOpenAI(model=req.model, api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"), temperature=0)
     
     system_prompt = (
         "You are an expert Career and Compensation Counselor. Your goal is to help users understand their market value "

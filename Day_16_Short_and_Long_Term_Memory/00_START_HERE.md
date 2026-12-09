@@ -8,7 +8,7 @@
   ```bash
   cd Day_16_Short_and_Long_Term_Memory
   ```
-- Keys: `OPENAI_API_KEY`, `GOOGLE_API_KEY`. Needs Docker Desktop for notebook 03 (Postgres on port 5442).
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`, embeddings `euri-embedding`). Needs Docker Desktop for notebook 03 (Postgres on port 5442).
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

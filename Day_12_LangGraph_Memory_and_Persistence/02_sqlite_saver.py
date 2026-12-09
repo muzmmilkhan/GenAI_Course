@@ -9,11 +9,17 @@ import sqlite3
 
 load_dotenv(override=True)
 
-def get_groq_llm():
+def get_euri_llm():
+    # return ChatOpenAI(
+        # model="openai/gpt-oss-20b",
+        # base_url="https://api.groq.com/openai/v1",
+        # api_key=os.getenv("GROQ_API_KEY"),
+        # temperature=0.3, max_tokens=2000
+    # )
     return ChatOpenAI(
-        model="openai/gpt-oss-20b",
-        base_url="https://api.groq.com/openai/v1",
-        api_key=os.getenv("GROQ_API_KEY"),
+        model="euri-auto",
+        base_url=os.getenv("EURI_URL"),
+        api_key=os.getenv("EURI_API_KEY"),
         temperature=0.3, max_tokens=2000
     )
 
@@ -22,7 +28,7 @@ sqlite_conn = sqlite3.connect("bot_checkpoint.sqlite", check_same_thread=False)
 
 memory = SqliteSaver(sqlite_conn)
 
-llm = get_groq_llm()
+llm = get_euri_llm()
 
 class BasicChatState(TypedDict): 
     messages: Annotated[list, add_messages]

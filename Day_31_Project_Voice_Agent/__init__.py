@@ -1,1 +1,1 @@
-"""Voice Agent Package using LangChain, SenseNova LLM, AssemblyAI STT, and Cartesia TTS."""
+"""Voice Agent Package using LangChain, EURI LLM, AssemblyAI STT, and Cartesia TTS."""

@@ -1,8 +1,9 @@
 import os
 import re
 from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+# from google import genai
+# from google.genai import types
+from openai import OpenAI
 from rich.console import Console
 from rich.panel import Panel
 
@@ -33,19 +34,20 @@ Thought:"""
 
 
 class ReActAgent:
-    def __init__(self, tools: list = None, model_name: str = "gemini-2.5-flash"):
+    def __init__(self, tools: list = None, model_name: str = "euri-auto"):
         """
         Initializes the generic ReAct agent.
         
         Args:
             tools (list): A list of callable tool functions.
-            model_name (str): The name of the Gemini model to use.
+            model_name (str): The name of the EURI model to use.
         """
-        if "GEMINI_API_KEY" not in os.environ and "GOOGLE_API_KEY" in os.environ:
-            os.environ["GEMINI_API_KEY"] = os.environ["GOOGLE_API_KEY"]
+        # if "GEMINI_API_KEY" not in os.environ and "GOOGLE_API_KEY" in os.environ:
+        #     os.environ["GEMINI_API_KEY"] = os.environ["GOOGLE_API_KEY"]
             
         self.model_name = model_name
-        self.client = genai.Client()
+        # self.client = genai.Client()
+        self.client = OpenAI(api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
         
         # Dynamically build tools registry and prompt descriptions
         self.tools = {}
@@ -83,16 +85,23 @@ class ReActAgent:
             console.print(f"\n[bold magenta]── Step {step} ──[/bold magenta]")
             
             # Request LLM generation, stopping immediately before 'Observation:'
-            response = self.client.models.generate_content(
+            # response = self.client.models.generate_content(
+            #     model=self.model_name,
+            #     contents=prompt,
+            #     config=types.GenerateContentConfig(
+            #         stop_sequences=["Observation:"],
+            #         temperature=0.0
+            #     )
+            # )
+            # llm_output = response.text
+            response = self.client.chat.completions.create(
                 model=self.model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    stop_sequences=["Observation:"],
-                    temperature=0.0
-                )
+                messages=[{"role": "user", "content": prompt}],
+                stop=["Observation:"],
+                temperature=0.0,
             )
             
-            llm_output = response.text
+            llm_output = response.choices[0].message.content or ""
             # Print thoughts and planned action
             console.print(Panel(llm_output.strip(), title=f"Agent Thoughts & Action proposal", border_style="cyan"))
             

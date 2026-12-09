@@ -8,7 +8,8 @@ load_dotenv(override=True)
 
 # -------------------- LLM & EMBEDDINGS --------------------
 from langchain_openai import ChatOpenAI
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+# from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from langchain_core.messages import (
     BaseMessage, HumanMessage, AIMessage, SystemMessage
 )
@@ -33,18 +34,26 @@ from pydantic import BaseModel, Field
 # MODEL SETUP
 # =========================================================
 
-def get_groq_llm():
+def get_euri_llm():
+    # return ChatOpenAI(
+        # model="meta-llama/llama-4-scout-17b-16e-instruct",
+        # base_url="https://api.groq.com/openai/v1",
+        # api_key=os.getenv("GROQ_API_KEY"),
+        # temperature=0.7,
+        # max_tokens=2500,
+    # )
     return ChatOpenAI(
-        model="meta-llama/llama-4-scout-17b-16e-instruct",
-        base_url="https://api.groq.com/openai/v1",
-        api_key=os.getenv("GROQ_API_KEY"),
+        model="euri-auto",
+        base_url=os.getenv("EURI_URL"),
+        api_key=os.getenv("EURI_API_KEY"),
         temperature=0.7,
         max_tokens=2500,
     )
 
 
-def get_gemini_embedding_model():
-    return GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+def get_euri_embedding_model():
+    # return GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+    return OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
 
 
 # =========================================================
@@ -52,7 +61,7 @@ def get_gemini_embedding_model():
 # =========================================================
 
 def get_vectorstore():
-    embeddings = get_gemini_embedding_model()
+    embeddings = get_euri_embedding_model()
     faiss_path = "../RAG_embedding/faiss_index_financial"
 
     return FAISS.load_local(
@@ -70,7 +79,7 @@ retriever = vectorstore.as_retriever(search_kwargs={"k": 6})
 # PROMPTS
 # =========================================================
 
-llm = get_groq_llm()
+llm = get_euri_llm()
 
 rag_prompt = ChatPromptTemplate.from_template(
     """Answer the question based on the following context and the Chathistory. Especially take the latest question into consideration:
@@ -181,7 +190,7 @@ def question_rewriter(state: AgentState):
         messages.extend(conversation)
         messages.append(HumanMessage(content=current_question))
         rephrase_prompt = ChatPromptTemplate.from_messages(messages)
-        llm = get_groq_llm()
+        llm = get_euri_llm()
         prompt = rephrase_prompt.format()
         response = llm.invoke(prompt)
         better_question = response.content.strip()
@@ -211,7 +220,7 @@ def question_classifier(state: AgentState):
         content=f"User question: {state['rephrased_question']}"
     )
     grade_prompt = ChatPromptTemplate.from_messages([system_message, human_message])
-    llm = get_groq_llm()
+    llm = get_euri_llm()
     structured_llm = llm.with_structured_output(GradeQuestion)
     grader_llm = grade_prompt | structured_llm
     result = grader_llm.invoke({})
@@ -282,7 +291,7 @@ If the document contains information relevant to the user's question, respond wi
 Otherwise, respond with 'No'."""
     )
 
-    llm = get_groq_llm()
+    llm = get_euri_llm()
     structured_llm = llm.with_structured_output(GradeDocument)
 
     relevant_docs = []
@@ -335,7 +344,7 @@ Provide a slightly adjusted version of the question."""
         content=f"Original question: {question_to_refine}\n\nProvide a slightly refined question."
     )
     refine_prompt = ChatPromptTemplate.from_messages([system_message, human_message])
-    llm = get_groq_llm()
+    llm = get_euri_llm()
     prompt = refine_prompt.format()
     response = llm.invoke(prompt)
     refined_question = response.content.strip()
@@ -404,7 +413,7 @@ def search_internet(state: AgentState):
         search_text = str(raw_results)
 
     # Ask LLM to extract a clean answer
-    llm = get_groq_llm()
+    llm = get_euri_llm()
     prompt = ChatPromptTemplate.from_messages([
         SystemMessage(
             content="""You are a financial assistant.

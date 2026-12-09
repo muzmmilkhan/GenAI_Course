@@ -60,10 +60,26 @@ def get_gemini_chat_model():
 def get_chat_model():
     """
     Initializes primary ChatModel:
-    1. Primary: SenseNova ChatModel (via OpenAI-compatible endpoint with strict timeout)
-    2. Fallback: Groq ChatModel
-    3. Fallback: Gemini ChatModel
+    1. Primary: EURI ChatModel (euri-auto via OpenAI-compatible endpoint)
+    2. Fallback: SenseNova ChatModel (via OpenAI-compatible endpoint with strict timeout)
+    3. Fallback: Groq ChatModel
+    4. Fallback: Gemini ChatModel
     """
+    euri_api_key = os.getenv("EURI_API_KEY")
+    if euri_api_key:
+        try:
+            from langchain_openai import ChatOpenAI
+            return ChatOpenAI(
+                model="euri-auto",
+                api_key=euri_api_key,
+                base_url=os.getenv("EURI_URL"),
+                temperature=0.0,
+                timeout=25.0,
+                max_retries=2,
+            )
+        except Exception as e:
+            print(f"[Generator] EURI init error: {e}. Falling back to SenseNova...")
+
     sensenova_api_key = os.getenv("SENSENOVA_API_KEY")
     if sensenova_api_key:
         try:
@@ -92,7 +108,7 @@ def get_chat_model():
         from langchain_openai import ChatOpenAI
         return ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
 
-    raise ValueError("No valid LLM API key detected. Please configure SENSENOVA_API_KEY, GROQ_API_KEY, or GEMINI_API_KEY in .env")
+    raise ValueError("No valid LLM API key detected. Please configure EURI_API_KEY, SENSENOVA_API_KEY, GROQ_API_KEY, or GEMINI_API_KEY in .env")
 
 
 llm = get_chat_model()

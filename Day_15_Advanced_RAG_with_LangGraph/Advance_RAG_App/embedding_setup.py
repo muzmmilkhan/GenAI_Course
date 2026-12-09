@@ -1,7 +1,8 @@
 ##########################################
 
 from langchain_openai import AzureOpenAIEmbeddings
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+# from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 
 import os
 from dotenv import load_dotenv
@@ -17,5 +18,6 @@ def get_azure_embedding_model():
         api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
     )
 
-def get_gemini_embedding_model():
-    return GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+def get_euri_embedding_model():
+    # return GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+    return OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))

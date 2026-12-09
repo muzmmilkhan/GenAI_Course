@@ -193,12 +193,15 @@ with st.sidebar:
 
     provider = st.selectbox(
         "Provider",
-        ["Anthropic Claude", "OpenAI GPT", "Groq"],
+        ["EURI", "Anthropic Claude", "OpenAI GPT", "Groq"],
         label_visibility="collapsed",
         key="llm_provider",
     )
 
     model_options = {
+        "EURI": [
+            "euri-auto",
+        ],
         "Anthropic Claude": [
             "claude-3-5-sonnet-20241022",
             "claude-3-5-haiku-20241022",
@@ -222,7 +225,9 @@ with st.sidebar:
         key="llm_model",
     )
 
-    if provider == "Anthropic Claude":
+    if provider == "EURI":
+        env_key_name = "EURI_API_KEY"
+    elif provider == "Anthropic Claude":
         env_key_name = "ANTHROPIC_API_KEY"
     elif provider == "OpenAI GPT":
         env_key_name = "OPENAI_API_KEY"

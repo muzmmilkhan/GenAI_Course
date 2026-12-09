@@ -8,8 +8,8 @@
   ```bash
   cd Day_09_RAG_Advanced_Retrieval
   ```
-- Keys: `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `COHERE_API_KEY` (re-ranker). Scripts 9-11 read the vector DB created in **Day 07 lesson 2** (`1_ingestion_pipeline.py`).
-  > ⚠️ Day 07 now builds that DB with `euri-embedding` (via Euri). Scripts 9-11 still load it with Google / OpenAI embedding models, so they will fail with an embedding-dimension error until they use the same model as Day 07.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`, embeddings `euri-embedding`), `COHERE_API_KEY` (re-ranker). Scripts 9-11 read the vector DB created in **Day 07 lesson 2** (`1_ingestion_pipeline.py`).
+  > Day 07 builds that DB with `euri-embedding`, and scripts 9-11 load it with the same model.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

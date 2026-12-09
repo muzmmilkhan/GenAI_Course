@@ -1,5 +1,7 @@
+import os
 from langchain_experimental.text_splitter import SemanticChunker
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+# from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -23,7 +25,8 @@ New manufacturing techniques are being implemented to reduce costs."""
 
 # Semantic Chunker - groups by meaning, not structure
 semantic_splitter = SemanticChunker(
-    embeddings=GoogleGenerativeAIEmbeddings(model="gemini-embedding-001"),
+    # embeddings=GoogleGenerativeAIEmbeddings(model="gemini-embedding-001"),
+    embeddings=OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL")),
     breakpoint_threshold_type="percentile",  # or "standard_deviation"
     breakpoint_threshold_amount=70
 )

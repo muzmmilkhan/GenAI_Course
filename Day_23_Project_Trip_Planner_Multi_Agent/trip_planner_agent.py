@@ -28,7 +28,8 @@ from dotenv import load_dotenv
 from langchain.tools import tool
 from langchain.agents import create_agent
 from langchain.agents.middleware.human_in_the_loop import HumanInTheLoopMiddleware
-from langchain_google_genai import ChatGoogleGenerativeAI
+# from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
@@ -309,7 +310,8 @@ def book_flight(
 # 3. BUILD SPECIALIZED SUB-AGENTS (HOTEL SUB-AGENT & FLIGHT SUB-AGENT)
 # =====================================================================
 
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
+# llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
+llm = ChatOpenAI(model="euri-auto", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"), temperature=0)
 
 HOTEL_SUBAGENT_PROMPT = """You are the specialized Hotel Sub-Agent.
 You have two tools:

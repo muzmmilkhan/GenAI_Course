@@ -8,7 +8,7 @@
   ```bash
   cd Day_24_Project_Fashion_Brand_Agent
   ```
-- Keys: `GROQ_API_KEY` + MySQL settings (`MYSQL_*`) in `.env`. Needs a running MySQL server.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`) + MySQL settings (`MYSQL_*`) in `.env`. Needs a running MySQL server.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

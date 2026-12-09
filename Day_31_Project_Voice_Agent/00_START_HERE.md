@@ -8,7 +8,7 @@
   ```bash
   cd Day_31_Project_Voice_Agent
   ```
-- Keys: `ASSEMBLYAI_API_KEY`, `CARTESIA_API_KEY`, `SENSENOVA_API_KEY` (or `OPENAI_API_KEY`).
+- Keys: `ASSEMBLYAI_API_KEY`, `CARTESIA_API_KEY`, `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`).
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

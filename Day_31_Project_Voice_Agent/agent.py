@@ -6,7 +6,7 @@ This module creates our intelligent conversational voice agent.
 It is the "filling" of our Sandwich Architecture:
 
   1. Takes written text from Speech-to-Text (AssemblyAI).
-  2. Uses SenseNova Large Language Model (LLM) to reason.
+  2. Uses EURI Large Language Model (euri-auto) to reason.
   3. Calls real Python functions (Tools) to look up menus and manage orders.
   4. Remembers conversation history using LangGraph's InMemorySaver checkpointer.
   5. Streams tokens word-by-word to the Text-to-Speech engine.
@@ -30,25 +30,35 @@ load_dotenv(override=True)
 
 
 # -----------------------------------------------------------------------------
-# 1. LLM FACTORY (SenseNova OpenAI-Compatible Endpoint)
+# 1. LLM FACTORY (EURI OpenAI-Compatible Endpoint)
 # -----------------------------------------------------------------------------
 def get_llm() -> BaseChatModel:
     """
-    Initialize and return the SenseNova ChatModel.
-    SenseNova exposes a standard OpenAI-compatible API endpoint.
+    Initialize and return the EURI ChatModel.
+    EURI exposes a standard OpenAI-compatible API endpoint.
     
     Students: We use low temperature (0.1) so the agent is precise,
     factual, and doesn't hallucinate fake menu items or prices!
     """
-    sensenova_api_key = os.getenv("SENSENOVA_API_KEY")
-    if not sensenova_api_key:
-        raise ValueError("SENSENOVA_API_KEY is not set in environment.")
+    # sensenova_api_key = os.getenv("SENSENOVA_API_KEY")
+    # if not sensenova_api_key:
+    #     raise ValueError("SENSENOVA_API_KEY is not set in environment.")
+    #
+    # model = os.getenv("SENSENOVA_MODEL", "sensenova-6.8-flash-lite")
+    # return ChatOpenAI(
+    #     base_url="https://token.sensenova.ai/v1",
+    #     api_key=sensenova_api_key,
+    #     model=model,
+    #     temperature=0.1,
+    # )
+    euri_api_key = os.getenv("EURI_API_KEY")
+    if not euri_api_key:
+        raise ValueError("EURI_API_KEY is not set in environment.")
 
-    model = os.getenv("SENSENOVA_MODEL", "sensenova-6.8-flash-lite")
     return ChatOpenAI(
-        base_url="https://token.sensenova.ai/v1",
-        api_key=sensenova_api_key,
-        model=model,
+        model="euri-auto",
+        api_key=euri_api_key,
+        base_url=os.getenv("EURI_URL"),
         temperature=0.1,
     )
 
@@ -173,7 +183,7 @@ VOICE CONVERSATION RULES (CRITICAL):
 def build_voice_agent():
     """
     Create and return the LangChain agent.
-    - Model: SenseNova LLM
+    - Model: EURI LLM (euri-auto)
     - Tools: Sandwich shop tools
     - Checkpointer: InMemorySaver (provides multi-turn conversation memory)
     """

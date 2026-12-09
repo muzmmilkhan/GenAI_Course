@@ -7,7 +7,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage
 
 from langgraph.store.mongodb import MongoDBStore, create_vector_index_config
-from embedding_setup import get_gemini_embedding_model
+from embedding_setup import get_euri_embedding_model
 
 # -----------------------------
 # Config
@@ -20,7 +20,7 @@ COLLECTION_NAME = "whatsapp_ltm"
 # Vector index config
 # -----------------------------
 index_config = create_vector_index_config(
-    embed=get_gemini_embedding_model(),
+    embed=get_euri_embedding_model(),
     dims=1024,
     fields=["data"]
 )
@@ -28,15 +28,21 @@ index_config = create_vector_index_config(
 # -----------------------------
 # Memory extraction LLM
 # -----------------------------
-def get_groq_llm():
+def get_euri_llm():
+    # return ChatOpenAI(
+        # model="openai/gpt-oss-20b",
+        # base_url="https://api.groq.com/openai/v1",
+        # api_key=os.getenv("GROQ_API_KEY"),
+        # temperature=0.7, max_tokens=2000
+    # )
     return ChatOpenAI(
-        model="openai/gpt-oss-20b",
-        base_url="https://api.groq.com/openai/v1",
-        api_key=os.getenv("GROQ_API_KEY"),
+        model="euri-auto",
+        base_url=os.getenv("EURI_URL"),
+        api_key=os.getenv("EURI_API_KEY"),
         temperature=0.7, max_tokens=2000
     )
 
-memory_llm = get_groq_llm()
+memory_llm = get_euri_llm()
 
 class MemoryItem(BaseModel):
     text: str

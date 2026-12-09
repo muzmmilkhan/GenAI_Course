@@ -8,7 +8,7 @@
   ```bash
   cd Day_32_Production_HITL_LinkedIn_Agent
   ```
-- Keys: see README.md (Gemini/OpenAI + LinkedIn). `docker/` keeps this project's own lock file for the Docker image.
+- Keys: see README.md (`EURI_API_KEY` + `EURI_URL` are used first, then Gemini/Groq/OpenAI; plus LinkedIn). `docker/` keeps this project's own lock file for the Docker image.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

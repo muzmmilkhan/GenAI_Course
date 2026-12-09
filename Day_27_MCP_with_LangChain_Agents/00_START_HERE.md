@@ -8,7 +8,7 @@
   ```bash
   cd Day_27_MCP_with_LangChain_Agents
   ```
-- Keys: `GOOGLE_API_KEY`. Needs `uvx` (comes with uv) and Node.js `npx` for the MCP servers.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`). Needs `uvx` (comes with uv) and Node.js `npx` for the MCP servers.
 
 ## 📦 Step 1 - Install today's packages
 ✅ **Nothing new to install today** — everything you need was installed on earlier days.

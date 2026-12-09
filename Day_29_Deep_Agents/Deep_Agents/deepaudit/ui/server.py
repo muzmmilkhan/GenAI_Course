@@ -43,7 +43,8 @@ class StartAuditRequest(BaseModel):
     ticker: str = "JPM"
     company_name: str = "JPMorgan Chase & Co."
     fiscal_year: int = 2023
-    model_name: str = "google_genai:gemini-2.5-pro"
+    # model_name: str = "google_genai:gemini-2.5-pro"
+    model_name: str = "euri-auto"
     custom_query: Optional[str] = None
 
 

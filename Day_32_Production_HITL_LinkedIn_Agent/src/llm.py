@@ -9,9 +9,17 @@ logger = logging.getLogger(__name__)
 def get_llm() -> ChatOpenAI:
     """
     Factory function returning configured ChatOpenAI model.
-    Prioritizes Google Gemini (via OpenAI-compatible endpoint), then Groq, then OpenAI.
+    Prioritizes EURI (euri-auto), then Google Gemini (via OpenAI-compatible endpoint), then Groq, then OpenAI.
     """
-    if settings.GOOGLE_API_KEY:
+    if settings.EURI_API_KEY:
+        logger.info(f"Using EURI LLM ({settings.EURI_MODEL}) via OpenAI-compatible endpoint")
+        return ChatOpenAI(
+            model=settings.EURI_MODEL,
+            base_url=settings.EURI_URL,
+            api_key=settings.EURI_API_KEY,
+            temperature=settings.LLM_TEMPERATURE,
+        )
+    elif settings.GOOGLE_API_KEY:
         logger.info(f"Using Google Gemini LLM ({settings.GEMINI_MODEL}) via OpenAI-compatible endpoint")
         return ChatOpenAI(
             model=settings.GEMINI_MODEL,
@@ -36,5 +44,5 @@ def get_llm() -> ChatOpenAI:
         )
     else:
         raise ValueError(
-            "No LLM API key configured! Please provide GOOGLE_API_KEY, GROQ_API_KEY, or OPENAI_API_KEY in .env"
+            "No LLM API key configured! Please provide EURI_API_KEY, GOOGLE_API_KEY, GROQ_API_KEY, or OPENAI_API_KEY in .env"
         )

@@ -8,7 +8,7 @@
   ```bash
   cd Day_20_Multi_Agent_Subagents_Pattern
   ```
-- Keys: `GOOGLE_API_KEY`, `OPENAI_API_KEY`. `reports/` contains reports produced by notebook 03.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`). `reports/` contains reports produced by notebook 03.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

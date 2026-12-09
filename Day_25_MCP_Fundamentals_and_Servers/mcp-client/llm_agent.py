@@ -2,7 +2,8 @@
 llm_agent.py — LLM Agent that drives tool selection and execution
 
 Supports:
-  - Anthropic Claude (default)
+  - EURI (default, OpenAI-compatible endpoint, model "euri-auto")
+  - Anthropic Claude
   - OpenAI GPT models
 
 The agent receives the user's message + all available MCP tools,
@@ -295,7 +296,9 @@ class OpenAIAgent:
 
 def get_agent(provider: str, api_key: str, model: str):
     """Return the right agent for the given provider."""
-    if provider == "Anthropic Claude":
+    if provider == "EURI":
+        return OpenAIAgent(api_key=api_key, model=model, base_url=os.getenv("EURI_URL"))
+    elif provider == "Anthropic Claude":
         return AnthropicAgent(api_key=api_key, model=model)
     elif provider == "OpenAI GPT":
         return OpenAIAgent(api_key=api_key, model=model)

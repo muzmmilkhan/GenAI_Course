@@ -10,10 +10,17 @@ load_dotenv(override=True)
 
 app = FastAPI()
 
+# llm = ChatOpenAI(
+    # model="openai/gpt-oss-20b",
+    # base_url="https://api.groq.com/openai/v1",
+    # api_key=os.getenv("GROQ_API_KEY"),
+    # temperature=0.1,
+    # max_tokens=2000
+# )
 llm = ChatOpenAI(
-    model="openai/gpt-oss-20b",
-    base_url="https://api.groq.com/openai/v1",
-    api_key=os.getenv("GROQ_API_KEY"),
+    model="euri-auto",
+    base_url=os.getenv("EURI_URL"),
+    api_key=os.getenv("EURI_API_KEY"),
     temperature=0.1,
     max_tokens=2000
 )

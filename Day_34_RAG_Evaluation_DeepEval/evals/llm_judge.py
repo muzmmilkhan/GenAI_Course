@@ -6,6 +6,7 @@ Ensures students and practitioners can run evaluation suites at maximum parallel
 without blocking Python's asyncio event loop.
 
 Supported Providers:
+  0. EuriJudge      : EURI "euri-auto" via AsyncOpenAI (default when EURI_API_KEY is set)
   1. GeminiJudge    : Google Gemini 3.1 Flash-lite / Flash via native async SDK
   2. GroqJudge      : High-speed Groq with async rate-limiting (~1.5s per eval)
   3. SenseNovaJudge : SenseNova via AsyncOpenAI with parallel JSON-mode enforcement
@@ -260,14 +261,49 @@ class SenseNovaJudge(DeepEvalBaseLLM):
         return f"SenseNova/{self.model_name}"
 
 
+class EuriJudge(DeepEvalBaseLLM):
+    """DeepEval judge adapter wrapping EURI (euri-auto) with AsyncOpenAI concurrency and JSON mode."""
+    def __init__(self, model_name: str = "euri-auto"):
+        self.model_name = model_name
+        from openai import OpenAI, AsyncOpenAI
+        api_key = os.environ.get("EURI_API_KEY")
+        base_url = os.environ.get("EURI_URL")
+        self.client = OpenAI(base_url=base_url, api_key=api_key)
+        self.async_client = AsyncOpenAI(base_url=base_url, api_key=api_key)
+
+    def load_model(self):
+        return self.client
+
+    def _request(self, prompt: str, schema=None):
+        extra = {}
+        if schema:
+            prompt = f"{prompt}\n\nPlease respond strictly in valid JSON format matching schema:\n{schema}"
+            extra["response_format"] = {"type": "json_object"}
+        return dict(messages=[{"role": "user", "content": prompt}], model=self.model_name, temperature=0.0, **extra)
+
+    def generate(self, prompt: str, *args, schema=None, **kwargs) -> str:
+        chat_completion = self.client.chat.completions.create(**self._request(prompt, schema))
+        return chat_completion.choices[0].message.content
+
+    async def a_generate(self, prompt: str, *args, schema=None, **kwargs) -> str:
+        chat_completion = await self.async_client.chat.completions.create(**self._request(prompt, schema))
+        return chat_completion.choices[0].message.content
+
+    def get_model_name(self) -> str:
+        return f"EURI/{self.model_name}"
+
+
 def get_judge_model(prefer_gemini: bool = True):
     """
     Returns an appropriate LLM Judge for DeepEval metrics.
-    Directly uses Google Gemini (Gemini 3.1 Flash-Lite) for all evaluations.
+    Uses EURI (euri-auto) when EURI_API_KEY is set, otherwise Google Gemini (Gemini 3.1 Flash-Lite).
     """
+    if os.environ.get("EURI_API_KEY", "").strip():
+        return EuriJudge()
+
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not gemini_key:
-        raise ValueError("GEMINI_API_KEY is not set in .env. Please set GEMINI_API_KEY to run evaluations.")
+        raise ValueError("Neither EURI_API_KEY nor GEMINI_API_KEY is set in .env. Please set EURI_API_KEY to run evaluations.")
 
     model_name = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
     return GeminiJudge(model_name=model_name)

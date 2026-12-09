@@ -8,7 +8,7 @@
   ```bash
   cd Day_33_Production_RAG_Pipeline
   ```
-- Keys: `GOOGLE_API_KEY`, `GROQ_API_KEY`; AWS keys only for S3 / deployment. `data/` is the PDF inbox - step 2 fills it from `shared_data/financial_pdfs`.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`) for answers; `GEMINI_API_KEY` for the multimodal page-image embeddings (`gemini-embedding-2`); AWS keys only for S3 / deployment. `data/` is the PDF inbox - step 2 fills it from `shared_data/financial_pdfs`.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

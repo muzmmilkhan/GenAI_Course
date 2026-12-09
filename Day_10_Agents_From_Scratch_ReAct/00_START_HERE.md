@@ -8,7 +8,7 @@
   ```bash
   cd Day_10_Agents_From_Scratch_ReAct
   ```
-- Keys: `GOOGLE_API_KEY` (Gemini). `GITHUB_TOKEN` optional.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`). `GITHUB_TOKEN` optional.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

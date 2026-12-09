@@ -8,7 +8,7 @@
   ```bash
   cd Day_13_LangGraph_Tools_and_Human_in_the_Loop
   ```
-- Keys: `OPENAI_API_KEY`.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`).
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

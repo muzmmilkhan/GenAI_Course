@@ -1,7 +1,8 @@
 import os
 
 from langchain_chroma import Chroma
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+# from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 from pydantic import BaseModel
@@ -12,18 +13,25 @@ load_dotenv(override=True)
 
 # Setup
 persistent_directory = "../Day_07_RAG_Fundamentals/db/chroma_db"  # vector DB built by Day 07 -> 1_ingestion_pipeline.py
-embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+# embedding_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+embedding_model = OpenAIEmbeddings(model="euri-embedding", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"))
 
 
-def get_groq_llm():
+def get_euri_llm():
+    # return ChatOpenAI(
+        # model= "openai/gpt-oss-120b",
+        # base_url= "https://api.groq.com/openai/v1",
+        # api_key= os.getenv("GROQ_API_KEY"),
+        # max_tokens= 1000
+    # )
     return ChatOpenAI(
-        model= "openai/gpt-oss-120b",
-        base_url= "https://api.groq.com/openai/v1",
-        api_key= os.getenv("GROQ_API_KEY"),
+        model="euri-auto",
+        base_url=os.getenv("EURI_URL"),
+        api_key=os.getenv("EURI_API_KEY"),
         max_tokens= 1000
     )
 
-llm = get_groq_llm()
+llm = get_euri_llm()
 
 db = Chroma(
     persist_directory=persistent_directory,

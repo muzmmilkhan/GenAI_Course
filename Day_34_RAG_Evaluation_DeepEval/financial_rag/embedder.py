@@ -3,8 +3,9 @@ financial_rag/embedder.py
 =========================
 Embedding models for the Financial RAG pipeline.
 Provides:
-  1. GeminiEmbedder (multimodal: text + PDF page images via google-genai)
-  2. LocalEmbedder (offline fast text embeddings via sentence-transformers)
+  1. EuriEmbedder (default: text embeddings via EURI "euri-embedding", OpenAI-compatible)
+  2. GeminiEmbedder (multimodal: text + PDF page images via google-genai)
+  3. LocalEmbedder (offline fast text embeddings via sentence-transformers)
 """
 
 import os
@@ -14,6 +15,25 @@ from PIL import Image
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
+class EuriEmbedder:
+    """
+    Text embedder using EURI's OpenAI-compatible endpoint (model "euri-embedding").
+    """
+    def __init__(self, model_name: str = "euri-embedding"):
+        from langchain_openai import OpenAIEmbeddings
+        api_key = os.environ.get("EURI_API_KEY")
+        if not api_key:
+            raise ValueError("EURI_API_KEY environment variable not set.")
+        self.model_name = model_name
+        self.model = OpenAIEmbeddings(model=model_name, api_key=api_key, base_url=os.environ.get("EURI_URL"))
+
+    def embed_text(self, text: str) -> list[float]:
+        return self.model.embed_query(text)
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return self.model.embed_documents(texts)
 
 
 class GeminiEmbedder:
@@ -108,9 +128,16 @@ class LocalEmbedder:
 
 def get_default_embedder():
     """
-    Factory helper: returns LocalEmbedder by default for rock-solid reliability and speed,
-    or GeminiEmbedder if explicitly requested and key is verified.
+    Factory helper: returns EuriEmbedder when EURI_API_KEY is set,
+    GeminiEmbedder if explicitly requested and key is verified,
+    otherwise LocalEmbedder for offline reliability and speed.
     """
+    if os.environ.get("EURI_API_KEY"):
+        try:
+            return EuriEmbedder()
+        except Exception as e:
+            print(f"[Embedder] EURI init error: {e}. Falling back...")
+
     use_gemini = os.environ.get("USE_GEMINI_EMBEDDINGS", "false").lower() == "true"
     if use_gemini and os.environ.get("GEMINI_API_KEY"):
         try:

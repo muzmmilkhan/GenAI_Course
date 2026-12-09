@@ -8,7 +8,7 @@
   ```bash
   cd Day_18_Planning_and_Deep_Research_Agents
   ```
-- Keys: `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `TAVILY_API_KEY`/`SERPAPI_API_KEY`. `sample_outputs/` shows a generated report.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`), `TAVILY_API_KEY`/`SERPAPI_API_KEY`; `GOOGLE_API_KEY` only for image generation in notebook 03. `sample_outputs/` shows a generated report.
 
 ## 📦 Step 1 - Install today's packages
 ✅ **Nothing new to install today** — everything you need was installed on earlier days.

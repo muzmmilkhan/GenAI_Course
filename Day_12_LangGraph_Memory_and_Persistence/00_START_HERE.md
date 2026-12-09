@@ -8,7 +8,7 @@
   ```bash
   cd Day_12_LangGraph_Memory_and_Persistence
   ```
-- Keys: `OPENAI_API_KEY`.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`).
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

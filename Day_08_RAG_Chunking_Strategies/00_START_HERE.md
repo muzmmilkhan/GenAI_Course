@@ -8,7 +8,7 @@
   ```bash
   cd Day_08_RAG_Chunking_Strategies
   ```
-- Keys: `OPENAI_API_KEY`, `GOOGLE_API_KEY`. Notebook 8 needs the system tools Poppler and Tesseract (install commands for macOS / Windows / Linux are in the [Day 00 table](../Day_00_Setup_uv_and_Python/00_START_HERE.md)). `dbv2/` is the vector DB the notebook builds.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`, embeddings `euri-embedding`). Notebook 8 needs the system tools Poppler and Tesseract (install commands for macOS / Windows / Linux are in the [Day 00 table](../Day_00_Setup_uv_and_Python/00_START_HERE.md)). `dbv2/` is the vector DB the notebook builds.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

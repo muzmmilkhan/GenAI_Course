@@ -8,7 +8,7 @@
   ```bash
   cd Day_26_MCP_ML_Model_Server_Salary_Prediction
   ```
-- Keys: `GOOGLE_API_KEY` for the agent notebook.
+- Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`) for the agent notebook.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

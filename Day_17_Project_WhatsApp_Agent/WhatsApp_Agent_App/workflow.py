@@ -3,7 +3,8 @@ from dotenv import load_dotenv
 import os
 import sqlite3
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+# from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage
 from langgraph.graph import StateGraph, END, add_messages
@@ -11,7 +12,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 load_dotenv(override=True)
 
-# def get_groq_llm():
+# def get_euri_llm():
 #     return ChatOpenAI(
 #         model="openai/gpt-oss-120b",
 #         base_url="https://api.groq.com/openai/v1",
@@ -20,9 +21,10 @@ load_dotenv(override=True)
 #         max_tokens=2000
 #     )
 
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)   
+# llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)   
+llm = ChatOpenAI(model="euri-auto", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"), temperature=0)   
 
-# llm = get_groq_llm()
+# llm = get_euri_llm()
 
 sqlite_conn = sqlite3.connect(
     "whatsapp_bot_memory.sqlite",

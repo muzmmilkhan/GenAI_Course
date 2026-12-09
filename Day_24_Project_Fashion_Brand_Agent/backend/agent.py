@@ -9,7 +9,8 @@ from dotenv import load_dotenv
 
 from langchain_core.messages import SystemMessage
 from langchain_core.tools import tool
-from langchain_groq import ChatGroq
+# from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, START, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
 
@@ -97,7 +98,8 @@ For non-product answers (stats, user info, order history etc), format as:
 
 def build_agent():
     tools = [execute_sql_query, get_database_schema]
-    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+    # llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+    llm = ChatOpenAI(model="euri-auto", api_key=os.getenv("EURI_API_KEY"), base_url=os.getenv("EURI_URL"), temperature=0)
     llm_with_tools = llm.bind_tools(tools)
     tool_node = ToolNode(tools)
     system_msg = SystemMessage(content=SYSTEM_PROMPT)

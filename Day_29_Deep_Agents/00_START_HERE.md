@@ -8,7 +8,7 @@
   ```bash
   cd Day_29_Deep_Agents
   ```
-- Run commands from inside this Day folder. Keys: `GOOGLE_API_KEY`/`GEMINI_API_KEY`, `SERPAPI_API_KEY`. Generated memos are saved in `reports/`.
+- Run commands from inside this Day folder. Keys: `EURI_API_KEY` + `EURI_URL` (LLM `euri-auto`), `SERPAPI_API_KEY`. Generated memos are saved in `reports/`.
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):

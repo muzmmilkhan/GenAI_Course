@@ -194,7 +194,7 @@ async def health_check():
 
     db_ok = os.path.exists(settings.SQLITE_DB_PATH) or os.path.exists(settings.DATA_DIR)
 
-    llm_provider = "Google Gemini" if settings.GOOGLE_API_KEY else ("Groq" if settings.GROQ_API_KEY else "OpenAI")
+    llm_provider = "EURI" if settings.EURI_API_KEY else ("Google Gemini" if settings.GOOGLE_API_KEY else ("Groq" if settings.GROQ_API_KEY else "OpenAI"))
 
     return HealthResponse(
         status="healthy",

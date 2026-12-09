@@ -28,3 +28,45 @@ hub/
 # PDFs copied into the RAG inboxes by students (originals live in shared_data/)
 Day_33_Production_RAG_Pipeline/data/*.pdf
 Day_34_RAG_Evaluation_DeepEval/data/*.pdf
+
+# ------------------------------------------------------------------
+# Generated outputs: files the lessons create when you run them.
+# Regenerate them locally; they are not pushed to GitHub.
+# ------------------------------------------------------------------
+# vector stores / indexes
+chroma_db/
+dbv2/
+# "Try it" demo files from the 00_python_basics notebooks
+demo_*.json
+demo_*.txt
+demo_*.pkl
+demo_*.pptx
+deck.pptx
+# Day 08: chunk / RAG result exports
+Day_08_RAG_Chunking_Strategies/chunks_export.json
+Day_08_RAG_Chunking_Strategies/rag_results.json
+# Day 14: Plotly chart written by the multi-agent notebook
+Day_14_LangGraph_MapReduce_and_MultiAgent/chart.html
+# Day 18: blog posts and images written by the blog agents
+# (keeps the lesson docs and sample_outputs/)
+Day_18_Planning_and_Deep_Research_Agents/*.md
+!Day_18_Planning_and_Deep_Research_Agents/00_START_HERE.md
+!Day_18_Planning_and_Deep_Research_Agents/blog_research_agent_notes.md
+Day_18_Planning_and_Deep_Research_Agents/images/
+# Day 22: reports written by the map-reduce notebooks
+Day_22_MapReduce_and_Router_Agents/reports/
+# Day 25: email-copilot learned writing style
+Day_25_MCP_Fundamentals_and_Servers/email-copilot/style_profile.json
+# Day 30: decks, slide images and blueprints made by the PPT agent
+Day_30_Project_PPT_Agent/*.pptx
+Day_30_Project_PPT_Agent/generated_*/
+# Day 31: audio from the end-to-end voice test
+Day_31_Project_Voice_Agent/test_output.wav
+# Day 33 / 34: watcher state and exported chunks
+.processed_files.json
+Day_34_RAG_Evaluation_DeepEval/chunks_dump.json
+Day_34_RAG_Evaluation_DeepEval/baselines/candidate.json
+# Day 35: fine-tuned LoRA adapter weights
+gemma-2b-hindi-lora/
+# Day 36: podcasts made by the podcast agent
+Day_36_Google_ADK_Agents/podcast_agent/output/

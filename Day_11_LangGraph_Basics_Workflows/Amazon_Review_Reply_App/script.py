@@ -11,16 +11,23 @@ import os
 # =========================
 load_dotenv()
 
-def get_groq_llm():
+def get_euri_llm():
+    # return ChatOpenAI(
+        # model="openai/gpt-oss-20b",
+        # base_url="https://api.groq.com/openai/v1",
+        # api_key=os.getenv("GROQ_API_KEY"),
+        # temperature=0.6,
+        # max_tokens=1500
+    # )
     return ChatOpenAI(
-        model="openai/gpt-oss-20b",
-        base_url="https://api.groq.com/openai/v1",
-        api_key=os.getenv("GROQ_API_KEY"),
+        model="euri-auto",
+        base_url=os.getenv("EURI_URL"),
+        api_key=os.getenv("EURI_API_KEY"),
         temperature=0.6,
         max_tokens=1500
     )
 
-model = get_groq_llm()
+model = get_euri_llm()
 
 # =========================
 # Schemas
