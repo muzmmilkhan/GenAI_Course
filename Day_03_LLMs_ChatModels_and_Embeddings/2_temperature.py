@@ -5,18 +5,25 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-def get_groq_llm():
-    return ChatOpenAI(
-        model= "openai/gpt-oss-120b",
-        base_url= "https://api.groq.com/openai/v1",
-        api_key= os.getenv("GROQ_API_KEY"),
-        max_tokens= 1000,
-        temperature= 0.7,
-        top_p= 0.9, # 
-        top_k= 50,
-    )
+# def get_groq_llm():
+#     return ChatOpenAI(
+#         model= "openai/gpt-oss-120b",
+#         base_url= "https://api.groq.com/openai/v1",
+#         api_key= os.getenv("GROQ_API_KEY"),
+#         max_tokens= 1000,
+#         temperature= 0.7,
+#         top_p= 0.9, # 
+#         top_k= 50,
+#     )
 
-model = get_groq_llm()
+# model = get_groq_llm()
+
+model = ChatOpenAI(
+    model="euri-auto",
+    api_key=os.getenv("EURI_API_KEY"),
+    base_url=os.getenv("EURI_URL"),
+    temperature=0.7
+)
 result = model.invoke("Write a 5 line poem on cricket")
 
 print(result.content)
