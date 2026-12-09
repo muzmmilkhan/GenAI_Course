@@ -1,6 +1,6 @@
 # Day 03 - Talking to LLMs, Chat Models & Embeddings
 
-**What you will learn:** Call an LLM from Python, control creativity with temperature, use OpenAI / Google / Hugging Face chat models, create embeddings and measure document similarity.
+**What you will learn:** Call an LLM from Python, control creativity with temperature, use different chat models (GPT-style, Gemini, Qwen) through one OpenAI-compatible endpoint (Euri), create embeddings and measure document similarity.
 
 ## Before you start
 - Finished [Day 00](../Day_00_Setup_uv_and_Python/00_START_HERE.md) once (your uv project, `.env` and notebook kernel are ready).
@@ -8,7 +8,13 @@
   ```bash
   cd Day_03_LLMs_ChatModels_and_Embeddings
   ```
-- Keys: `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `HUGGINGFACEHUB_API_TOKEN`.
+- Keys: `EURI_API_KEY` and `EURI_URL` (lessons 1-4). Lessons 5-8 run locally and need no key.
+  ```bash
+  # in the course-root .env
+  EURI_API_KEY=your-euri-key
+  EURI_URL=https://api.euron.one/api/v1/euri
+  ```
+  > Lessons 1-4 use `ChatOpenAI` from `langchain-openai` with `base_url=EURI_URL`. Euri speaks the OpenAI API, so the same class can reach GPT-style, Gemini and Qwen models; only the `model=` name changes. The original Groq / Google / Hugging Face code is still in each file, commented out, if you'd rather use those providers directly (keys: `GROQ_API_KEY`, `GOOGLE_API_KEY`, `HUGGINGFACEHUB_API_TOKEN`).
 
 ## 📦 Step 1 - Install today's packages
 Run this in the terminal (from this Day folder or the course root — uv finds your project automatically):
@@ -42,11 +48,11 @@ uv add langchain langchain-openai langchain-google-genai langchain-huggingface s
 | # | Lesson | How to run |
 |---|--------|------------|
 | 0 | 🐍 **Python basics for today** — the Python used in this day, explained very simply (no API key needed) | open 00_python_basics.ipynb |
-| 1 | Your first LLM call | `uv run python 1_llm.py` |
+| 1 | Your first LLM call (`euri-auto` via Euri) | `uv run python 1_llm.py` |
 | 2 | Temperature | `uv run python 2_temperature.py` |
-| 3 | Google Gemini chat model | `uv run python 3_chatmodel_google.py` |
-| 4 | Hugging Face API model | `uv run python 4_chatmodel_hf_api.py` |
-| 5 | Run a model locally (downloads weights) | `uv run python 5_chatmodel_hf_local.py` |
+| 3 | Gemini chat model (`gemini-3.1-flash-lite` via Euri) | `uv run python 3_chatmodel_google.py` |
+| 4 | Qwen open model (`Qwen/Qwen3.8-Max` via Euri) | `uv run python 4_chatmodel_hf_api.py` |
+| 5 | Run a model locally (downloads ~2 GB of TinyLlama weights into a `hub/` folder where you run it; git-ignored) | `uv run python 5_chatmodel_hf_local.py` |
 | 6 | Local embeddings | `uv run python 6_embedding_hf_local.py` |
 | 7 | Document similarity with embeddings | `uv run python 7_document_similarity.py` |
 | 8 | Extra embedding test | `uv run python 8_test_embedding.py` |

@@ -58,7 +58,7 @@ or start Jupyter with `uv run jupyter lab` from the course root.
 
 | Day | Topic | You will learn |
 |---|---|---|
-| [03](Day_03_LLMs_ChatModels_and_Embeddings/00_START_HERE.md) | **Talking to LLMs, Chat Models & Embeddings** | Call an LLM from Python, control creativity with temperature, use OpenAI / Google / Hugging Face chat models, create embeddings and measure document similarity. |
+| [03](Day_03_LLMs_ChatModels_and_Embeddings/00_START_HERE.md) | **Talking to LLMs, Chat Models & Embeddings** | Call an LLM from Python, control creativity with temperature, use different chat models (GPT-style, Gemini, Qwen) through one OpenAI-compatible endpoint (Euri), create embeddings and measure document similarity. |
 | [04](Day_04_Prompts_and_Chatbots/00_START_HERE.md) | **Prompts, Messages & Your First Chatbot** | Prompt templates, chat prompt templates, message types, message placeholders (chat history) and a simple chatbot with a Streamlit UI. |
 | [05](Day_05_Structured_Output_and_Parsers/00_START_HERE.md) | **Structured Output & Output Parsers** | Make the LLM return clean data (dicts / JSON / Pydantic objects) instead of free text. |
 | [06](Day_06_LangChain_Chains/00_START_HERE.md) | **LangChain Chains (LCEL)** | Connect prompts, models and parsers with the `|` operator: simple, sequential, parallel and conditional (branching) chains. |
